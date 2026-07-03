@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EaseBrew DTC — July 2026 Org Structure & Targets</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#F4F6FA;color:#222;min-height:100vh}
+button{cursor:pointer;font-family:Arial,sans-serif}
+.hdr{background:#1F3864;color:#fff;padding:16px 24px}
+.hdr h1{font-size:20px;font-weight:800}
+.hdr p{font-size:12px;opacity:.8;margin-top:3px}
+.tab-bar{display:flex;background:#fff;border-bottom:2px solid #e0e8f0;padding:0 16px;overflow-x:auto;white-space:nowrap}
+.tab-btn{padding:11px 14px;border:none;background:none;font-size:12px;font-weight:400;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;flex-shrink:0}
+.tab-btn.active{font-weight:700;color:#2E75B6;border-bottom-color:#2E75B6}
+.content{padding:20px 20px;max-width:1100px;margin:0 auto}
+.tab-panel{display:none}.tab-panel.active{display:block}
+p.intro{font-size:12px;color:#666;margin-bottom:16px}
+.flex{display:flex}.flex-col{flex-direction:column}.flex-center{align-items:center}.flex-wrap{flex-wrap:wrap}
+.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap14{gap:14px}.gap16{gap:16px}.gap20{gap:20px}
+.flex1{flex:1}.text-center{text-align:center}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb10{margin-bottom:10px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}
+
+/* ORG BOXES */
+.org-box{border-radius:8px;padding:10px 14px;text-align:center;border:2px solid;transition:all .2s;box-sizing:border-box}
+.org-box.clickable{cursor:pointer}.org-box .box-label{font-weight:700;font-size:13px;line-height:1.3}
+.org-box .box-sub{font-size:11px;opacity:.85;margin-top:3px;white-space:pre-line}
+.org-arrow{display:flex;flex-direction:column;align-items:center}
+.org-arrow .line{width:2px;height:20px}.org-arrow .head{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent}
+.cluster{display:flex;flex-direction:column;align-items:center}
+.cluster-hdr{color:#fff;border-radius:8px 8px 0 0;padding:6px 16px;font-size:11px;font-weight:700;text-align:center;width:100%}
+.cluster-body{border-top:none;border-radius:0 0 8px 8px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.seat-detail{margin-top:24px;background:#fff;border-radius:10px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.seat-detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.seat-detail-grid{grid-template-columns:1fr}}
+.kra-item{font-size:12px;margin-bottom:6px;padding:6px 10px;background:#f8faff;border-radius:0 4px 4px 0;border-left:3px solid}
+.own-item{font-size:12px;margin-bottom:4px;padding:5px 10px;border-radius:4px}
+.metric-row{font-size:12px;margin-bottom:4px;padding:5px 10px;border-radius:4px;display:flex;justify-content:space-between;background:#fff8f0}
+.feeds-box{font-size:12px;padding:10px 12px;background:#fff8f3;border:1px solid #f0c090;border-radius:6px}
+
+/* METRICS */
+.metric-pill{border-radius:6px;padding:6px 12px;display:flex;gap:8px;align-items:center;border:1px solid}
+.metric-pill .pill-label{font-size:11px;font-weight:600;min-width:120px;opacity:.75}
+.metric-pill .pill-val{font-size:13px;font-weight:800}
+.metric-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);border:2px solid}
+.metric-card-hdr{padding:12px 16px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+.metric-card-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.metric-grid{grid-template-columns:1fr}}
+
+/* STAGE ACCORDION */
+.stage-hdr{border-radius:8px;padding:12px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;border:2px solid}
+.stage-hdr.open{border-radius:8px 8px 0 0}
+.stage-body{border:2px solid;border-top:none;border-radius:0 0 8px 8px;background:#fff}
+.stage-step{display:flex;align-items:flex-start;gap:14px;padding:12px 18px;border-bottom:1px solid #f0f0f0}
+.stage-step:last-child{border-bottom:none}
+.step-num{min-width:30px;height:30px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
+.step-title{font-weight:700;font-size:13px;color:#1F3864}
+.step-detail{font-size:12px;color:#555;margin-top:3px}
+.step-who{font-size:11px;font-weight:600;text-align:right;min-width:100px;padding-top:4px}
+.signal-box{background:#FFF9E6;border:1px solid #F0C060;border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:12px;color:#7a5000}
+
+/* BUDGET TABLE */
+.budget-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.budget-table th{background:#1F3864;color:#fff;padding:8px 10px;text-align:left}
+.budget-table td{padding:8px 10px;border-bottom:1px solid #eee}
+.budget-table tr:last-child td{font-weight:800;background:#EFF3FB}
+.budget-table tr:hover td{background:#f5f8ff}
+
+/* META FLOW */
+.legend-pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:4px 12px;border:1px solid}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+.phase-block{border-radius:10px;overflow:hidden;margin-bottom:10px;border:2px solid}
+.phase-hdr{color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.phase-body{padding:14px}
+.flow-step{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:6px}
+.flow-step .fs-icon{font-size:18px;min-width:24px}
+.flow-step .fs-title{font-weight:700;font-size:13px}
+.flow-step .fs-detail{font-size:12px;color:#555;margin-top:3px}
+.flow-arrow{display:flex;justify-content:center;margin:4px 0}
+.connector{display:flex;flex-direction:column;align-items:center;margin:4px 0}
+.connector .cl{width:2px;height:14px;background:#2E75B6}
+.connector .clabel{font-size:10px;color:#2E75B6;font-weight:600;background:#EFF6FF;border:1px solid #2E75B6;border-radius:20px;padding:2px 10px;margin:2px 0}
+.connector .ch{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #2E75B6}
+.funnel-layer{flex:1;min-width:130px;border-radius:8px;padding:10px 12px;text-align:center;border:2px solid}
+.metric-badge{background:#fff;border-radius:20px;padding:4px 14px;display:flex;gap:6px;align-items:center;border:2px solid}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap}
+.decision-box{background:#FFF8E6;border:2px solid #D4A010;border-radius:10px;padding:14px;margin-bottom:12px}
+.win-lane{flex:1;min-width:200px;background:#EDF7ED;border:2px solid #375623;border-radius:8px;padding:14px}
+.lose-lane{flex:1;min-width:200px;background:#FFF0F0;border:2px solid #C00000;border-radius:8px;padding:14px}
+.lane-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:12px}
+.lane-item .li-icon{font-size:13px;flex-shrink:0}
+
+/* DTC (CHAT→TELE) FLOW */
+.kpi-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.kpi-card{flex:1;min-width:140px;background:#fff;border:2px solid #375623;border-radius:10px;padding:10px 14px;text-align:center}
+.kpi-card .kpi-icon{font-size:18px}
+.kpi-card .kpi-label{font-size:10px;color:#666;margin-top:3px;font-weight:600}
+.kpi-card .kpi-val{font-size:20px;font-weight:900;color:#375623;margin-top:2px}
+.dtc-stage{border-radius:10px;overflow:hidden;margin-bottom:12px;border:2px solid}
+.dtc-stage-hdr{color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.dtc-stage-body{padding:14px}
+.dtc-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.dtc-step .si{font-size:14px;min-width:20px}
+.dtc-step .st{font-size:13px}
+.branch-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.branch-card{flex:1;min-width:160px;border-radius:8px;padding:12px 14px;border:2px solid}
+.bucket-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bucket{border-radius:8px;padding:8px 14px;font-weight:700;font-size:12px;color:#333;border:2px solid}
+.tele-kpis{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #37562344}
+.tele-kpi{background:#fff;border-radius:8px;padding:8px 12px;text-align:center;flex:1;min-width:100px}
+.tele-kpi .tk-label{font-size:10px;color:#666;font-weight:600}
+.tele-kpi .tk-val{font-size:16px;font-weight:900;margin-top:2px}
+
+/* AGENT TABLE */
+.agent-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.agent-table th{background:#375623;color:#fff;padding:8px 10px;text-align:left}
+.agent-table td{padding:8px 10px;border-bottom:1px solid #eee}
+.agent-table tr:last-child td{font-weight:800;background:#E2EFDA}
+
+/* JULY TARGET */
+.target-banner{background:#1F3864;color:#fff;border-radius:10px;padding:16px 20px;margin-bottom:16px}
+.target-banner h2{font-size:18px;font-weight:900;margin-bottom:6px}
+.target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.target-card{background:rgba(255,255,255,.12);border-radius:8px;padding:12px;text-align:center}
+.target-card .tc-label{font-size:10px;opacity:.8;font-weight:600}
+.target-card .tc-val{font-size:20px;font-weight:900;margin-top:4px}
+.target-card .tc-sub{font-size:11px;opacity:.75;margin-top:2px}
+
+/* KPI ROLLUP */
+.rollup-card{margin-bottom:12px;background:#fff;border:1px solid #dde;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.rollup-hdr{color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.rollup-num{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.rollup-body{padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain-pill{font-size:12px;padding:4px 10px;background:#f4f8ff;border-radius:20px;color:#1F3864;border:1px solid #d0e0f0}
+.chain-arrow{font-size:13px;color:#bbb;font-weight:700}
+.open-items{margin-top:20px;background:#FFF0F0;border:2px solid #C00000;border-radius:10px;padding:16px}
+.open-item{display:flex;gap:12px;margin-bottom:8px;padding:10px 12px;background:#fff;border-radius:6px;border:1px solid #f0b0b0}
+.oi-when{min-width:120px;font-weight:700;font-size:12px;color:#C00000}
+.oi-what{flex:1;font-size:12px;color:#444}
+.oi-who{min-width:110px;font-size:11px;color:#888;text-align:right}
+
+/* RTS Rule box */
+.rts-box{background:#FFF0F0;border:2px solid #C00000;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:12px}
+.rts-box .rts-title{font-weight:800;color:#C00000;margin-bottom:6px}
+.repeat-banner{background:#1F3864;color:#fff;border-radius:10px;padding:14px 20px;text-align:center;margin-top:10px}
+.funnel-arrow-txt{font-size:16px;color:#bbb;font-weight:700}
+.funnel-pill{border-radius:8px;padding:8px 12px;text-align:center;min-width:80px}
+.funnel-pill .fp-label{font-size:10px;font-weight:700}
+.funnel-pill .fp-sub{font-size:11px;opacity:.9;margin-top:2px}
+.campaign-grid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.campaign-card{flex:1;min-width:120px;background:#fff;border:1px solid #C55A11;border-radius:8px;padding:10px 12px;text-align:center}
+.campaign-card .cc-icon{font-size:18px}
+.campaign-card .cc-label{font-size:12px;font-weight:700;color:#C55A11;margin-top:4px}
+.campaign-card .cc-detail{font-size:11px;color:#666;margin-top:3px}
+.chat-outcome-grid{display:flex;gap:10px;flex-wrap:wrap}
+.chat-outcome-card{flex:1;min-width:180px;border-radius:8px;padding:12px;border:2px solid}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>EaseBrew DTC — July 2026 Org Structure & Targets</h1>
+  <p>TopBliss · Facebook Messenger · COD · Updated: July 1, 2026 · DTC Head: Arnel → CEO: Jayson</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('org',this)">🏗 Org Chart</button>
+  <button class="tab-btn" onclick="switchTab('july',this)">🎯 July 2026 Targets</button>
+  <button class="tab-btn" onclick="switchTab('metrics',this)">📐 Key Metrics</button>
+  <button class="tab-btn" onclick="switchTab('flow',this)">🔄 Process Flow</button>
+  <button class="tab-btn" onclick="switchTab('metaflow',this)">📣 Meta &amp; Chat Flow</button>
+  <button class="tab-btn" onclick="switchTab('dtcflow',this)">💬 Chat → Tele Flow</button>
+  <button class="tab-btn" onclick="switchTab('kpis',this)">📊 KPI Roll-up</button>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════════════════
+     TAB 1 — ORG CHART (JULY 2026 UPDATED)
+════════════════════════════════════════════════ -->
+<div id="tab-org" class="tab-panel active">
+  <p class="intro">July 2026 update: Maricris removed. All DTC leaders report directly to Arnel. Farrah now owns full Retention & Reorder engine. Nicole re-added to Chat Sales (5 agents). Marian manages Logistics / Fulfillment (EaseBrew Pouches).</p>
+
+  <div class="flex flex-col flex-center gap10">
+
+    <!-- CEO -->
+    <div class="org-box clickable" onclick="toggleSeat('Jayson')" id="box-Jayson"
+      style="background:#1F3864;color:#fff;border-color:#0d2040;width:220px">
+      <div class="box-label">JAYSON</div>
+      <div class="box-sub">CEO · TopBliss</div>
+    </div>
+    <div class="org-arrow"><div class="line" style="background:#1F3864"></div><div class="head" style="border-top-color:#1F3864"></div></div>
+
+    <!-- DTC HEAD -->
+    <div class="org-box clickable" onclick="toggleSeat('Arnel')" id="box-Arnel"
+      style="background:#2E75B6;color:#fff;border-color:#1a5a9a;width:290px">
+      <div class="box-label">ARNEL — DTC Head</div>
+      <div class="box-sub">Full P&amp;L · July Target: ₱7,784,595 gross
+Revenue +15% MoM · Net Margin ≥15%</div>
+    </div>
+    <div class="org-arrow"><div class="line" style="background:#2E75B6"></div><div class="head" style="border-top-color:#2E75B6"></div></div>
+
+    <!-- ALL DIRECT REPORTS -->
+    <div class="flex gap12 flex-wrap" style="justify-content:center;align-items:flex-start">
+
+      <!-- MARKETING CLUSTER -->
+      <div class="cluster" style="width:330px">
+        <div class="cluster-hdr" style="background:#C55A11">MARKETING CLUSTER</div>
+        <div class="cluster-body" style="border:2px solid #9a4209;background:#fffaf7">
+          <div class="org-box clickable" onclick="toggleSeat('Allan')" id="box-Allan"
+            style="background:#C55A11;color:#fff;border-color:#9a4209;width:280px">
+            <div class="box-label">ALLAN — Media Buyer</div>
+            <div class="box-sub">₱12K→₱62.5K/day · CPM ₱25 · CTR 1–2%
+Hook 30% · Hold 20% · ROAS ≥5×</div>
+          </div>
+          <div class="flex gap8">
+            <div class="org-box clickable" onclick="toggleSeat('Cristal')" id="box-Cristal"
+              style="background:#FCE4D6;color:#7a3000;border-color:#C55A11;width:130px">
+              <div class="box-label">CRISTAL</div>
+              <div class="box-sub">Graphic Artist
+30 statics/week</div>
+            </div>
+            <div class="org-box clickable" onclick="toggleSeat('Xian')" id="box-Xian"
+              style="background:#FCE4D6;color:#7a3000;border-color:#C55A11;width:130px">
+              <div class="box-label">XIAN</div>
+              <div class="box-sub">Video Editor
+15 videos/week</div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:#888;text-align:center">TOFU 20% · MOF 30% · BOF 50%</div>
+        </div>
+      </div>
+
+      <!-- CHAT SALES -->
+      <div class="cluster" style="width:300px">
+        <div class="cluster-hdr" style="background:#375623">CHAT SALES</div>
+        <div class="cluster-body" style="border:2px solid #243b17;background:#f5faf5">
+          <div class="org-box clickable" onclick="toggleSeat('Angela')" id="box-Angela"
+            style="background:#375623;color:#fff;border-color:#243b17;width:260px">
+            <div class="box-label">ANGELA — Chat Sales Supervisor</div>
+            <div class="box-sub">5 agents · Conv 18% · AOV ₱699
+July Target: ₱6,224,595 gross</div>
+          </div>
+          <div style="font-size:11px;color:#375623;font-weight:700;margin-top:4px">AGENTS (5):</div>
+          <div class="flex gap8 flex-wrap" style="justify-content:center">
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Regina</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Nicole</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Meryl</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Jacin</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Imee</div>
+          </div>
+          <div style="font-size:10px;color:#888;text-align:center">~500 leads/agent at peak · RTS cap 10%</div>
+        </div>
+      </div>
+
+      <!-- TELE SALES (FARRAH NOW OWNS RETENTION) -->
+      <div class="cluster" style="width:300px">
+        <div class="cluster-hdr" style="background:#375623">TELE SALES + RETENTION</div>
+        <div class="cluster-body" style="border:2px solid #243b17;background:#f5faf5">
+          <div class="org-box clickable" onclick="toggleSeat('Farrah')" id="box-Farrah"
+            style="background:#243b17;color:#fff;border-color:#1a2b10;width:260px">
+            <div class="box-label">FARRAH — Tele Sales Supervisor</div>
+            <div class="box-sub">OWNS: Retention &amp; Reorder (formerly Maricris)
+4 agents · 60 calls/day · AOV ₱1,100
+July Target: ₱1,560,000 gross</div>
+          </div>
+          <div style="font-size:11px;color:#375623;font-weight:700;margin-top:4px">AGENTS (4):</div>
+          <div class="flex gap8 flex-wrap" style="justify-content:center">
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Rita</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Mary Ann</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Angelica</div>
+            <div style="background:#E2EFDA;border:1px solid #375623;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#1a3a0e">Arnielyn</div>
+          </div>
+          <div style="font-size:10px;color:#888;text-align:center">₱15,000/day quota/agent · ₱1,100 AOV · RTS cap 5%</div>
+        </div>
+      </div>
+
+      <!-- LOGISTICS (MARIAN) -->
+      <div class="cluster" style="width:200px">
+        <div class="cluster-hdr" style="background:#7030A0">LOGISTICS</div>
+        <div class="cluster-body" style="border:2px solid #4e2070;background:#f8f3fc">
+          <div class="org-box clickable" onclick="toggleSeat('Marian')" id="box-Marian"
+            style="background:#7030A0;color:#fff;border-color:#4e2070;width:170px">
+            <div class="box-label">MARIAN</div>
+            <div class="box-sub">Logistics / Fulfillment
+EaseBrew Pouches</div>
+          </div>
+          <div style="font-size:10px;color:#888;text-align:center">Packing · Shipping · Delivery · RTS</div>
+        </div>
+      </div>
+
+    </div><!-- /clusters -->
+
+    <!-- ORG NOTE -->
+    <div style="margin-top:14px;background:#FFF8E6;border:1px solid #D4A010;border-radius:8px;padding:10px 16px;max-width:800px;font-size:12px;color:#7a5000">
+      <strong>July 2026 Change:</strong> Maricris removed from the org. Farrah is now the single owner of the entire post-first-purchase revenue journey — Tele Sales + Retention + Reorder Engine. All DTC leads (Allan, Angela, Farrah, Marian) report directly to Arnel.
+    </div>
+  </div>
+
+  <div id="seat-detail" class="seat-detail" style="display:none;border:2px solid #ccc;margin-top:16px"></div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 2 — JULY 2026 TARGETS
+════════════════════════════════════════════════ -->
+<div id="tab-july" class="tab-panel">
+  <p class="intro">Master scorecard for Wednesday Mancom. Full team, all numbers in one place. Prepared: July 1, 2026 | Arnel — DTC Head | Review: Jayson (CEO)</p>
+
+  <!-- MASTER TARGET BANNER -->
+  <div class="target-banner">
+    <h2>🎯 JULY 2026 — MASTER TARGETS</h2>
+    <p style="font-size:12px;opacity:.8">Combined DTC Total · Gross P7,784,595 → Net Delivered P7,084,136 (after RTS)</p>
+    <div class="target-grid">
+      <div class="target-card"><div class="tc-label">META ADS SPEND</div><div class="tc-val">₱1,236,500</div><div class="tc-sub">₱12K/day → ₱62.5K/day</div></div>
+      <div class="target-card"><div class="tc-label">CHAT SALES GROSS</div><div class="tc-val">₱6,224,595</div><div class="tc-sub">5 agents · 1,781 orders · ₱699 AOV</div></div>
+      <div class="target-card"><div class="tc-label">TELE SALES GROSS</div><div class="tc-val">₱1,560,000</div><div class="tc-sub">4 agents · ₱15K/day/agent · 26 days</div></div>
+      <div class="target-card"><div class="tc-label">GROSS TOTAL</div><div class="tc-val">₱7,784,595</div><div class="tc-sub">Chat + Tele combined</div></div>
+      <div class="target-card" style="background:rgba(255,200,200,.15)"><div class="tc-label">TOTAL RTS BUDGET</div><div class="tc-val">₱346,695</div><div class="tc-sub">Chat 10% + Tele 5% caps</div></div>
+      <div class="target-card" style="background:rgba(168,230,207,.2)"><div class="tc-label">NET DELIVERED TOTAL</div><div class="tc-val">₱7,084,136</div><div class="tc-sub">After all RTS deductions</div></div>
+      <div class="target-card"><div class="tc-label">TOTAL JULY LEADS</div><div class="tc-val">49,460</div><div class="tc-sub">2,500/day at peak (Wk4)</div></div>
+      <div class="target-card"><div class="tc-label">ROAS BENCHMARK</div><div class="tc-val">≥5×</div><div class="tc-sub">New customer · ₱699 AOV</div></div>
+    </div>
+  </div>
+
+  <!-- ADS BUDGET SCALING -->
+  <div style="background:#fff;border:1px solid #dde;border-radius:10px;padding:18px;margin-bottom:16px">
+    <div style="font-weight:800;font-size:15px;color:#C55A11;margin-bottom:4px">📣 Ads Budget Scaling Timeline — July 1–31</div>
+    <div style="font-size:12px;color:#666;margin-bottom:10px">Scaling starts Monday Jul 6. Pre-scale Jul 1–5 @ ₱12,000/day. CPM ₱25. 18% CVR (ROAS 5 benchmark). ₱699 AOV. 4→5 chat agents.</div>
+    <table class="budget-table">
+      <thead><tr><th>Period</th><th>Dates</th><th>Daily Budget</th><th>Daily Leads</th><th>Daily Chat Convs</th><th>Daily Chat Rev</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-Scale</td><td>Jul 1–2</td><td>₱12,000</td><td>480</td><td>~86</td><td>~₱60,114</td></tr>
+        <tr><td>Pre-Scale+</td><td>Jul 3–5</td><td>₱20,000</td><td>800</td><td>~144</td><td>~₱100,656</td></tr>
+        <tr><td>Week 1</td><td>Jul 6–12</td><td>₱30,000</td><td>1,200</td><td>~216</td><td>~₱150,984</td></tr>
+        <tr><td>Week 2</td><td>Jul 13–19</td><td>₱40,000</td><td>1,600</td><td>~288</td><td>~₱201,312</td></tr>
+        <tr><td>Week 3</td><td>Jul 20–26</td><td>₱50,000</td><td>2,000</td><td>~360</td><td>~₱251,640</td></tr>
+        <tr><td>Week 4 / Peak</td><td>Jul 27–31</td><td>₱62,500</td><td>2,500</td><td>~450</td><td>~₱314,550</td></tr>
+        <tr><td>JULY TOTAL</td><td>Full Month</td><td>—</td><td>49,460</td><td>~8,903</td><td>₱6,224,595</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RTS DEDUCTION -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+    <div style="background:#fff;border:2px solid #375623;border-radius:10px;padding:16px">
+      <div style="font-weight:800;font-size:14px;color:#375623;margin-bottom:10px">💬 Chat Sales — RTS &amp; Net</div>
+      <div class="metric-pill mb8" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Gross Revenue</span><span class="pill-val" style="color:#1a3a0e">₱6,224,595</span></div>
+      <div class="metric-pill mb8" style="background:#FFF0F0;border-color:#C00000"><span class="pill-label" style="color:#7a0000">RTS Cap (10%)</span><span class="pill-val" style="color:#7a0000">−₱268,695</span></div>
+      <div class="metric-pill" style="background:#1F3864;border-color:#1F3864"><span class="pill-label" style="color:#fff">NET DELIVERED</span><span class="pill-val" style="color:#7EC8E3">₱5,955,900</span></div>
+      <div class="rts-box mt8">
+        <div class="rts-title">Chat RTS Rule:</div>
+        RTS below 10%: only returned amount deducted. RTS above 10%: Angela accountable — fix the script. Logistics/wrong address RTS → charged to RTS team, NOT Angela.
+      </div>
+    </div>
+    <div style="background:#fff;border:2px solid #243b17;border-radius:10px;padding:16px">
+      <div style="font-weight:800;font-size:14px;color:#243b17;margin-bottom:10px">📞 Tele Sales — RTS &amp; Net</div>
+      <div class="metric-pill mb8" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Gross Revenue</span><span class="pill-val" style="color:#1a3a0e">₱1,560,000</span></div>
+      <div class="metric-pill mb8" style="background:#FFF0F0;border-color:#C00000"><span class="pill-label" style="color:#7a0000">RTS Cap (5%)</span><span class="pill-val" style="color:#7a0000">−₱78,000</span></div>
+      <div class="metric-pill" style="background:#1F3864;border-color:#1F3864"><span class="pill-label" style="color:#fff">NET DELIVERED</span><span class="pill-val" style="color:#7EC8E3">₱1,482,000</span></div>
+      <div style="margin-top:10px;font-size:12px;color:#555">60 calls/day × 4 agents = 240 team calls/day. 22.7% CVR needed = ~14 orders/agent/day to hit ₱15,000 quota. ₱1,100 AOV × 355 orders/agent = ₱390,500/agent/month.</div>
+    </div>
+  </div>
+
+  <!-- AGENT TARGETS -->
+  <div style="background:#fff;border:1px solid #dde;border-radius:10px;padding:16px;margin-bottom:16px">
+    <div style="font-weight:800;font-size:14px;color:#375623;margin-bottom:10px">💬 Chat Agent Monthly Targets — July</div>
+    <table class="agent-table">
+      <thead><tr><th>Agent</th><th>Total Leads</th><th>Conv Rate</th><th>Orders</th><th>AOV</th><th>Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>Regina</td><td>9,892</td><td>18%</td><td>1,781</td><td>₱699</td><td>₱1,244,919</td></tr>
+        <tr><td>Nicole</td><td>9,892</td><td>18%</td><td>1,781</td><td>₱699</td><td>₱1,244,919</td></tr>
+        <tr><td>Meryl</td><td>9,892</td><td>18%</td><td>1,781</td><td>₱699</td><td>₱1,244,919</td></tr>
+        <tr><td>Jacin</td><td>9,892</td><td>18%</td><td>1,781</td><td>₱699</td><td>₱1,244,919</td></tr>
+        <tr><td>Imee</td><td>9,892</td><td>18%</td><td>1,781</td><td>₱699</td><td>₱1,244,919</td></tr>
+        <tr><td>TEAM TOTAL</td><td>49,460</td><td>18%</td><td>8,905</td><td>₱699</td><td>₱6,224,595</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:#fff;border:1px solid #dde;border-radius:10px;padding:16px;margin-bottom:16px">
+    <div style="font-weight:800;font-size:14px;color:#243b17;margin-bottom:10px">📞 Tele Agent Monthly Targets — July</div>
+    <table class="agent-table">
+      <thead><tr><th>Agent</th><th>Calls/Day</th><th>Working Days</th><th>Daily Quota</th><th>Monthly Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>Rita</td><td>60</td><td>26</td><td>₱15,000</td><td>₱390,000</td></tr>
+        <tr><td>Mary Ann</td><td>60</td><td>26</td><td>₱15,000</td><td>₱390,000</td></tr>
+        <tr><td>Angelica</td><td>60</td><td>26</td><td>₱15,000</td><td>₱390,000</td></tr>
+        <tr><td>Arnielyn</td><td>60</td><td>26</td><td>₱15,000</td><td>₱390,000</td></tr>
+        <tr><td>TEAM TOTAL</td><td>240/day</td><td>26</td><td>₱60,000</td><td>₱1,560,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FARRAH'S 3 RETENTION QUESTIONS -->
+  <div style="background:#EDF7ED;border:2px solid #375623;border-radius:10px;padding:16px">
+    <div style="font-weight:800;font-size:14px;color:#243b17;margin-bottom:10px">🔁 Farrah's 3 Retention Questions — Weekly Report (Every Tuesday)</div>
+    <div class="flex flex-col gap8">
+      <div class="flex gap10 align-items:flex-start" style="align-items:flex-start">
+        <div style="min-width:24px;font-size:16px">1️⃣</div>
+        <div style="font-size:13px"><strong>How many first-time buyers have NOT reordered?</strong> — Track non-reorder base, identify who needs a call.</div>
+      </div>
+      <div class="flex gap10" style="align-items:flex-start">
+        <div style="min-width:24px;font-size:16px">2️⃣</div>
+        <div style="font-size:13px"><strong>How many first-time buyers reordered this month?</strong> — Retention conversion rate. This is the growth metric.</div>
+      </div>
+      <div class="flex gap10" style="align-items:flex-start">
+        <div style="min-width:24px;font-size:16px">3️⃣</div>
+        <div style="font-size:13px"><strong>How many customers came back after a long gap?</strong> — Win-back reactivation. These are zero-CAC revenue units.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 3 — KEY METRICS
+════════════════════════════════════════════════ -->
+<div id="tab-metrics" class="tab-panel">
+  <p class="intro">All July 2026 KPIs across the DTC engine, by function.</p>
+
+  <div style="background:#1F3864;color:#fff;border-radius:10px;padding:14px 20px;margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <div style="font-weight:800;font-size:15px">July Revenue Target</div>
+    <div style="font-size:22px;font-weight:900;color:#7EC8E3">₱7,784,595 Gross</div>
+    <div style="font-size:13px;color:#A8E6CF">Net: ₱7,084,136</div>
+    <div style="margin-left:auto;font-size:13px">ROAS ≥5× · RTS Chat ≤10% · Tele ≤5%</div>
+  </div>
+
+  <!-- Funnel flow -->
+  <div style="background:#fff;border:1px solid #dde;border-radius:10px;padding:16px;margin-bottom:16px">
+    <div style="font-weight:700;font-size:14px;color:#1F3864;margin-bottom:12px">DTC Funnel — July 2026</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center">
+      <div class="funnel-pill" style="background:#C55A11;color:#fff"><div class="fp-label">AD SPEND</div><div class="fp-sub">₱12K→₱62.5K</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#C55A11;color:#fff"><div class="fp-label">CPM</div><div class="fp-sub">₱25</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#C55A11;color:#fff"><div class="fp-label">CTR</div><div class="fp-sub">1–2%</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#C55A11;color:#fff"><div class="fp-label">HOOK</div><div class="fp-sub">30%</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#C55A11;color:#fff"><div class="fp-label">HOLD</div><div class="fp-sub">20%</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#375623;color:#fff"><div class="fp-label">CHAT CLOSE</div><div class="fp-sub">18% · ₱699</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#7030A0;color:#fff"><div class="fp-label">DELIVER</div><div class="fp-sub">RTS ≤10%</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#243b17;color:#fff"><div class="fp-label">RE-ORDER</div><div class="fp-sub">₱1,100 AOV</div></div>
+      <span class="funnel-arrow-txt">→</span>
+      <div class="funnel-pill" style="background:#2E75B6;color:#fff"><div class="fp-label">ROAS</div><div class="fp-sub">≥5×</div></div>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <!-- META -->
+    <div class="metric-card" style="border-color:#9a4209">
+      <div class="metric-card-hdr" style="background:#C55A11;color:#fff">📣 Meta Marketing — July 2026</div>
+      <div class="metric-card-body">
+        <div class="metric-pill" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Starting Budget (Jul 1)</span><span class="pill-val" style="color:#7a3000">₱12,000/day</span></div>
+        <div class="metric-pill" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Peak Budget (Wk4)</span><span class="pill-val" style="color:#7a3000">₱62,500/day</span></div>
+        <div class="metric-pill" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Total July Spend</span><span class="pill-val" style="color:#7a3000">₱1,236,500</span></div>
+        <div class="metric-pill" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">CPM (Cost per Message)</span><span class="pill-val" style="color:#7a3000">₱25</span></div>
+        <div class="metric-pill" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Click-Through Rate (CTR)</span><span class="pill-val" style="color:#1a3a0e">1–2%</span></div>
+        <div class="metric-pill" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Hook Rate</span><span class="pill-val" style="color:#1a3a0e">30%</span></div>
+        <div class="metric-pill" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Hold Rate</span><span class="pill-val" style="color:#1a3a0e">20%</span></div>
+        <div class="metric-pill" style="background:#FFF0F0;border-color:#C00000"><span class="pill-label" style="color:#7a0000">Frequency Kill Threshold</span><span class="pill-val" style="color:#7a0000">Flag 3.3+ / Kill</span></div>
+        <div class="metric-pill" style="background:#F5F0FA;border-color:#7030A0"><span class="pill-label" style="color:#3a1060">ROAS (New Customer)</span><span class="pill-val" style="color:#3a1060">≥5×</span></div>
+        <div class="metric-pill" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Total July Leads</span><span class="pill-val" style="color:#1F3864">49,460</span></div>
+        <div class="metric-pill" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Peak Daily Leads (Wk4)</span><span class="pill-val" style="color:#1F3864">2,500</span></div>
+      </div>
+    </div>
+    <!-- CREATIVES -->
+    <div class="metric-card" style="border-color:#9a4209">
+      <div class="metric-card-hdr" style="background:#C55A11;color:#fff">🎨 Creative Team — Cristal + Xian</div>
+      <div class="metric-card-body">
+        <div style="font-weight:700;font-size:12px;color:#C55A11;margin-bottom:6px">CRISTAL — Statics</div>
+        <div class="metric-pill mb4" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Output per session</span><span class="pill-val" style="color:#7a3000">10 statics</span></div>
+        <div class="metric-pill mb4" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Sessions per week</span><span class="pill-val" style="color:#7a3000">3×/week</span></div>
+        <div class="metric-pill mb8" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Monthly output</span><span class="pill-val" style="color:#7a3000">~120 statics</span></div>
+        <div style="font-weight:700;font-size:12px;color:#C55A11;margin-bottom:6px">XIAN — Videos</div>
+        <div class="metric-pill mb4" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Output per session</span><span class="pill-val" style="color:#7a3000">5 videos</span></div>
+        <div class="metric-pill mb4" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Sessions per week</span><span class="pill-val" style="color:#7a3000">3×/week</span></div>
+        <div class="metric-pill mb8" style="background:#FEF3EA;border-color:#C55A11"><span class="pill-label" style="color:#7a3000">Monthly video output</span><span class="pill-val" style="color:#7a3000">~60 videos</span></div>
+        <div style="font-weight:700;font-size:12px;color:#C55A11;margin-bottom:6px">SHARED TARGETS</div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Hook Rate</span><span class="pill-val" style="color:#1a3a0e">30%</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Hold Rate</span><span class="pill-val" style="color:#1a3a0e">20%</span></div>
+        <div class="metric-pill mb4" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Funnel Split</span><span class="pill-val" style="color:#1F3864">TOF 20% · MOF 30% · BOF 50%</span></div>
+        <div class="metric-pill" style="background:#FFF8E6;border-color:#D4A010"><span class="pill-label" style="color:#7a5000">Best static ID method</span><span class="pill-val" style="color:#7a5000">Lowest CPM + Highest CTR</span></div>
+      </div>
+    </div>
+    <!-- CHAT -->
+    <div class="metric-card" style="border-color:#243b17">
+      <div class="metric-card-hdr" style="background:#375623;color:#fff">💬 Chat Sales — Angela (5 agents)</div>
+      <div class="metric-card-body">
+        <div class="metric-pill mb4" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Total Leads — July</span><span class="pill-val" style="color:#1F3864">49,460</span></div>
+        <div class="metric-pill mb4" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Leads per Agent</span><span class="pill-val" style="color:#1F3864">9,892</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Conversion Rate</span><span class="pill-val" style="color:#1a3a0e">18%</span></div>
+        <div class="metric-pill mb4" style="background:#FFF8E6;border-color:#D4A010"><span class="pill-label" style="color:#7a5000">AOV</span><span class="pill-val" style="color:#7a5000">₱699</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Conversions per Agent</span><span class="pill-val" style="color:#1a3a0e">1,781</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Revenue per Agent</span><span class="pill-val" style="color:#1a3a0e">₱1,244,919</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">TOTAL CHAT REVENUE</span><span class="pill-val" style="color:#1a3a0e">₱6,224,595</span></div>
+        <div class="metric-pill mb4" style="background:#F5F0FA;border-color:#7030A0"><span class="pill-label" style="color:#3a1060">ROAS Benchmark</span><span class="pill-val" style="color:#3a1060">≥5× (new customer)</span></div>
+        <div class="metric-pill mb4" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Daily Leads/Agent — Day 1</span><span class="pill-val" style="color:#1F3864">~96</span></div>
+        <div class="metric-pill mb4" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Daily Leads/Agent — Peak</span><span class="pill-val" style="color:#1F3864">~500</span></div>
+        <div class="metric-pill mb4" style="background:#FFF0F0;border-color:#C00000"><span class="pill-label" style="color:#7a0000">RTS Cap</span><span class="pill-val" style="color:#7a0000">≤10%</span></div>
+        <div class="metric-pill" style="background:#EFF3FB;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Chat-to-Tele Handoff</span><span class="pill-val" style="color:#1F3864">Same day · all unconverted</span></div>
+      </div>
+    </div>
+    <!-- TELE -->
+    <div class="metric-card" style="border-color:#1a2b10">
+      <div class="metric-card-hdr" style="background:#243b17;color:#fff">📞 Tele Sales — Farrah (4 agents)</div>
+      <div class="metric-card-body">
+        <div class="metric-pill mb4" style="background:#F4F8FF;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Calls per Agent per Day</span><span class="pill-val" style="color:#1F3864">60</span></div>
+        <div class="metric-pill mb4" style="background:#F4F8FF;border-color:#2E75B6"><span class="pill-label" style="color:#1F3864">Total Team Calls/Day</span><span class="pill-val" style="color:#1F3864">240</span></div>
+        <div class="metric-pill mb4" style="background:#FFF8E6;border-color:#D4A010"><span class="pill-label" style="color:#7a5000">Daily Revenue Quota/Agent</span><span class="pill-val" style="color:#7a5000">₱15,000</span></div>
+        <div class="metric-pill mb4" style="background:#FFF8E6;border-color:#D4A010"><span class="pill-label" style="color:#7a5000">AOV — Reorders</span><span class="pill-val" style="color:#7a5000">₱1,100</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Implied CVR</span><span class="pill-val" style="color:#1a3a0e">22.7%</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Implied Orders/Agent/Day</span><span class="pill-val" style="color:#1a3a0e">~14</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Monthly Rev per Agent</span><span class="pill-val" style="color:#1a3a0e">₱390,000</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">TOTAL TELE REVENUE</span><span class="pill-val" style="color:#1a3a0e">₱1,560,000</span></div>
+        <div class="metric-pill mb4" style="background:#FFF0F0;border-color:#C00000"><span class="pill-label" style="color:#7a0000">RTS Cap</span><span class="pill-val" style="color:#7a0000">≤5%</span></div>
+        <div class="metric-pill mb4" style="background:#EDF7ED;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">NET Tele Revenue</span><span class="pill-val" style="color:#1a3a0e">~₱1,482,000</span></div>
+        <div class="metric-pill" style="background:#E6F4EA;border-color:#375623"><span class="pill-label" style="color:#1a3a0e">Retention Report</span><span class="pill-val" style="color:#1a3a0e">3 questions · Every Tuesday</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 4 — PROCESS FLOW
+════════════════════════════════════════════════ -->
+<div id="tab-flow" class="tab-panel">
+  <p class="intro">Full DTC loop — July 2026. Ad Spend → Conversation → Close → Deliver → Retain → Signal Back.</p>
+  <div class="signal-box"><strong>Signal Loop (KRA 1):</strong> LEAD fires on Messenger entry → INITIATE fires on confirmed order → PURCHASE fires on confirmed delivery. Optimization is blind without this loop.</div>
+
+  <!-- STAGE 1 -->
+  <div style="margin-bottom:10px">
+    <div class="stage-hdr" id="shdr-s1" onclick="toggleStage('s1')" style="background:#FEF3EA;border-color:#C55A11">
+      <div><span style="font-weight:700;font-size:14px;color:#7a3000">STAGE 1 — Ad Spend → Conversation</span>
+        <span style="margin-left:10px;font-size:11px;color:#7a3000;opacity:.75">Owner: Allan (Media Buyer)</span>
+        <div style="font-size:11px;color:#7a3000;font-style:italic;margin-top:2px">Budget ₱12K→₱62.5K · CPM ₱25 · Hook 30% · Hold 20% · CTR 1–2%</div>
+      </div><span style="color:#7a3000;font-size:16px" id="sarrow-s1">▼</span>
+    </div>
+    <div class="stage-body" id="sbody-s1" style="display:none;border-color:#C55A11">
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">1</div><div style="flex:1"><div class="step-title">Arnel Sets the Angle</div><div class="step-detail">Campaign angle and hook concept defined before any creative starts. Company IP — not the buyer's. Drives all 30 creatives per cycle.</div></div><div class="step-who" style="color:#C55A11">Arnel</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">2</div><div style="flex:1"><div class="step-title">Creative Produced (Andromeda System)</div><div class="step-detail">Cristal: 10 statics × 3 sessions/week = 30/week. Xian: 5 videos × 3 sessions/week = 15/week. Funnel split: TOF 20% · MOF 30% · BOF 50%. Hook 30%, Hold 20%, CPM max ₱25.</div></div><div class="step-who" style="color:#C55A11">Cristal / Xian</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">3</div><div style="flex:1"><div class="step-title">Chat Flow Confirmed by Angela</div><div class="step-detail">HARD RULE: zero blind launches. Allan notifies Angela before any ad goes live. Chat flow must match funnel layer (TOF/MOF/BOF angle). If not ready → ad waits.</div></div><div class="step-who" style="color:#C55A11">Allan → Angela</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">4</div><div style="flex:1"><div class="step-title">Campaign Live — Budget Scaling</div><div class="step-detail">Jul 1–2: ₱12K. Jul 3–5: ₱20K. Wk1 Jul 6: ₱30K. Wk2 Jul 13: ₱40K. Wk3 Jul 20: ₱50K. Wk4 Jul 27: ₱62.5K. Scale in 20–30% increments only. Frequency monitored — flag 3.3+.</div></div><div class="step-who" style="color:#C55A11">Allan</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">5</div><div style="flex:1"><div class="step-title">Best Static Identified (48hrs)</div><div class="step-detail">Allan identifies winners within 48hrs using (1) Lowest CPM = cheapest lead and (2) Highest CTR 1–2%. Top hooks flagged to Xian for video production. Losers killed immediately.</div></div><div class="step-who" style="color:#C55A11">Allan</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#C55A11">6</div><div style="flex:1"><div class="step-title">LEAD Signal Fires to Meta</div><div class="step-detail">New Messenger entry → LEAD signal fires back to Meta. Closes the learning loop. Algorithm trains on real buyer signals.</div></div><div class="step-who" style="color:#C55A11">Signal Loop</div></div>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div style="margin-bottom:10px">
+    <div class="stage-hdr" id="shdr-s2" onclick="toggleStage('s2')" style="background:#EDF7ED;border-color:#375623">
+      <div><span style="font-weight:700;font-size:14px;color:#1a3a0e">STAGE 2 — Conversation → Close</span>
+        <span style="margin-left:10px;font-size:11px;color:#1a3a0e;opacity:.75">Owner: Angela (5 agents: Regina, Nicole, Meryl, Jacin, Imee)</span>
+        <div style="font-size:11px;color:#1a3a0e;font-style:italic;margin-top:2px">Conv 18% · AOV ₱699 · ~500 leads/agent at peak · ROAS ≥5×</div>
+      </div><span style="color:#1a3a0e;font-size:16px" id="sarrow-s2">▼</span>
+    </div>
+    <div class="stage-body" id="sbody-s2" style="display:none;border-color:#375623">
+      <div class="stage-step"><div class="step-num" style="background:#375623">7</div><div style="flex:1"><div class="step-title">Qualified Reply Received</div><div class="step-detail">Messenger reply enters. Day 1 avg: ~96 leads/agent. Peak (Wk4): ~500 leads/agent. Agent responds within FRT target.</div></div><div class="step-who" style="color:#375623">Angela / Agent</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#375623">8</div><div style="flex:1"><div class="step-title">Chat Flow Executed</div><div class="step-detail">Triage → objection handling → close → upsell at ₱699 AOV. No pressure tactics. No false urgency.</div></div><div class="step-who" style="color:#375623">Agent</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#375623">9</div><div style="flex:1"><div class="step-title">INITIATE Signal Fires</div><div class="step-detail">Confirmed order → INITIATE fires to Meta. Teaches algorithm what a confirmed buyer looks like.</div></div><div class="step-who" style="color:#375623">Signal Loop</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#375623">10</div><div style="flex:1"><div class="step-title">Unconverted → Tele Handoff</div><div class="step-detail">All unconverted chat leads handed to Farrah's telesales team same day. Enters aged-lead database: 7-day / 14-day / 30-day buckets.</div></div><div class="step-who" style="color:#375623">Angela → Farrah</div></div>
+    </div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div style="margin-bottom:10px">
+    <div class="stage-hdr" id="shdr-s3" onclick="toggleStage('s3')" style="background:#F3EEF8;border-color:#7030A0">
+      <div><span style="font-weight:700;font-size:14px;color:#3a1060">STAGE 3 — Order → Delivery</span>
+        <span style="margin-left:10px;font-size:11px;color:#3a1060;opacity:.75">Owner: Marian (Logistics / Fulfillment — EaseBrew Pouches)</span>
+        <div style="font-size:11px;color:#3a1060;font-style:italic;margin-top:2px">RTS Chat ≤10% · Tele ≤5% · POS ↔ Pancake ↔ Ads Manager ≥95%</div>
+      </div><span style="color:#3a1060;font-size:16px" id="sarrow-s3">▼</span>
+    </div>
+    <div class="stage-body" id="sbody-s3" style="display:none;border-color:#7030A0">
+      <div class="stage-step"><div class="step-num" style="background:#7030A0">11</div><div style="flex:1"><div class="step-title">Order Encoded in POS</div><div class="step-detail">Converted orders from chat or tele encoded in POS system. Counts as sales/quota per agent. POS syncs to warehouse.</div></div><div class="step-who" style="color:#7030A0">Ops / POS Team</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#7030A0">12</div><div style="flex:1"><div class="step-title">Packing → Shipping (EaseBrew Pouches)</div><div class="step-detail">Marian manages fulfillment of EaseBrew pouches. Packing → Shipping → Dispatch.</div></div><div class="step-who" style="color:#7030A0">Marian</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#7030A0">13</div><div style="flex:1"><div class="step-title">Delivery — Customer Pays (COD)</div><div class="step-detail">COD delivery. Customer pays on receipt. RTS tracked separately by cause.</div></div><div class="step-who" style="color:#7030A0">Marian / Logistics</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#7030A0">14</div><div style="flex:1"><div class="step-title">PURCHASE Signal Fires</div><div class="step-detail">Confirmed delivery + payment → PURCHASE fires to Meta. Closes the full signal loop. Algorithm now trained on a real delivered buyer.</div></div><div class="step-who" style="color:#7030A0">Signal Loop</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#7030A0">15</div><div style="flex:1"><div class="step-title">RTS Split by Cause</div><div class="step-detail">Chat-driven RTS (over-promise at close) → Angela accountable if above 10%. Tele RTS above 5% → Farrah / mis-qualifying signal. Logistics / wrong address → Marian / RTS team. Never double-charged.</div></div><div class="step-who" style="color:#7030A0">Marian / RTS Team</div></div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div style="margin-bottom:10px">
+    <div class="stage-hdr" id="shdr-s4" onclick="toggleStage('s4')" style="background:#EDF7ED;border-color:#243b17">
+      <div><span style="font-weight:700;font-size:14px;color:#1a2b10">STAGE 4 — Delivery → Reorder (Farrah owns this)</span>
+        <span style="margin-left:10px;font-size:11px;color:#1a2b10;opacity:.75">Owner: Farrah (4 agents: Rita, Mary Ann, Angelica, Arnielyn)</span>
+        <div style="font-size:11px;color:#1a2b10;font-style:italic;margin-top:2px">60 calls/agent/day · AOV ₱1,100 · Quota ₱15K/agent/day · Tele target ₱1,560,000</div>
+      </div><span style="color:#1a2b10;font-size:16px" id="sarrow-s4">▼</span>
+    </div>
+    <div class="stage-body" id="sbody-s4" style="display:none;border-color:#243b17">
+      <div class="stage-step"><div class="step-num" style="background:#243b17">16</div><div style="flex:1"><div class="step-title">Delivered Customer → Farrah's Base</div><div class="step-detail">After first delivery confirmed → customer moved to Farrah's retention base. No gap allowed between Angela's close and Farrah's follow-up.</div></div><div class="step-who" style="color:#243b17">Scope seam</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#243b17">17</div><div style="flex:1"><div class="step-title">Unconverted Chat Leads Worked</div><div class="step-detail">7-day / 14-day / 30-day aged leads from chat called by agents. Monthly dialer campaign assigned per agent. Immediate follow-up on new unconverted chat leads.</div></div><div class="step-who" style="color:#243b17">Farrah / Agents</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#243b17">18</div><div style="flex:1"><div class="step-title">Reorder Converted</div><div class="step-detail">60 calls/day/agent. 22.7% CVR needed. AOV ₱1,100. ~14 orders/agent/day to hit ₱15,000 quota. 240 team calls/day total.</div></div><div class="step-who" style="color:#243b17">Farrah / Agents</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#243b17">19</div><div style="flex:1"><div class="step-title">Lapsed / Win-Back Reactivation</div><div class="step-detail">Manual list for 1× or 2× buyers who stopped. Win-back play. Zero-CAC revenue. Farrah tracks win-backs every Tuesday.</div></div><div class="step-who" style="color:#243b17">Farrah</div></div>
+      <div class="stage-step"><div class="step-num" style="background:#243b17">20</div><div style="flex:1"><div class="step-title">Farrah's 3 Retention Questions (Weekly)</div><div class="step-detail">(1) How many first-time buyers have NOT reordered? (2) How many first-time buyers reordered this month? (3) How many customers came back after a long gap? Reported every Tuesday.</div></div><div class="step-who" style="color:#243b17">Farrah → Arnel</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 5 — META & CHAT FLOW
+════════════════════════════════════════════════ -->
+<div id="tab-metaflow" class="tab-panel">
+  <p class="intro">Andromeda Funnel System — July 2026. Creative → Deployment → Data → Decision → Chat Conversion → Repeat.</p>
+
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <div class="legend-pill" style="border-color:#C55A11"><div class="legend-dot" style="background:#C55A11"></div><span style="font-size:12px;font-weight:600;color:#C55A11">📣 Allan / Creative Team</span></div>
+    <div class="legend-pill" style="border-color:#375623"><div class="legend-dot" style="background:#375623"></div><span style="font-size:12px;font-weight:600;color:#375623">💬 Angela / Chat Sales</span></div>
+    <div class="legend-pill" style="border-color:#D4A010"><div class="legend-dot" style="background:#D4A010"></div><span style="font-size:12px;font-weight:600;color:#D4A010">⚡ Decision Point</span></div>
+    <div class="legend-pill" style="border-color:#2E75B6"><div class="legend-dot" style="background:#2E75B6"></div><span style="font-size:12px;font-weight:600;color:#2E75B6">🔁 Loop</span></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block" style="background:#FEF3EA;border-color:#C55A11">
+    <div class="phase-hdr" style="background:#C55A11"><div><span style="font-size:11px;opacity:.75;margin-right:8px">PHASE 1</span><span style="font-weight:800;font-size:14px">Creative Planning — Andromeda System</span></div><div style="font-size:11px;opacity:.8">Arnel (Angle) · Cristal (Statics) · Xian (Videos)</div></div>
+    <div class="phase-body">
+      <div class="flow-step" style="border:1px solid #C55A1144"><span class="fs-icon">🎯</span><div><div class="fs-title" style="color:#C55A11">Arnel Sets the Angle</div><div class="fs-detail">Positioning, hook concept, target problem defined. Company IP. Drives all 30 creatives. Funnel split: TOF 20% · MOF 30% · BOF 50%.</div></div></div>
+      <div class="flow-arrow"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:2px;height:12px;background:#bbb"></div><div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #bbb"></div></div></div>
+      <div style="background:#fff;border:2px solid #C55A11;border-radius:10px;padding:14px;margin-bottom:6px">
+        <div style="font-weight:700;font-size:13px;color:#C55A11;margin-bottom:10px;text-align:center">📦 10 Creatives × 3 Funnel Layers = 30 Per Cycle (3×/week)</div>
+        <div class="flex gap10 flex-wrap">
+          <div class="funnel-layer" style="background:#FEF3EA;border-color:#C55A11"><div style="font-weight:900;font-size:15px;color:#C55A11">TOF</div><div style="font-size:11px;color:#C55A11;font-weight:600;margin-bottom:4px">Top of Funnel · 20%</div><div style="font-size:11px;color:#555">Problem-angle hook</div><div style="font-size:11px;color:#555">Cold audience</div></div>
+          <div class="funnel-layer" style="background:#FFF8E6;border-color:#D4A010"><div style="font-weight:900;font-size:15px;color:#D4A010">MOF</div><div style="font-size:11px;color:#D4A010;font-weight:600;margin-bottom:4px">Middle of Funnel · 30%</div><div style="font-size:11px;color:#555">Proof / testimonials</div><div style="font-size:11px;color:#555">Warm audience</div></div>
+          <div class="funnel-layer" style="background:#EDF7ED;border-color:#375623"><div style="font-weight:900;font-size:15px;color:#375623">BOF</div><div style="font-size:11px;color:#375623;font-weight:600;margin-bottom:4px">Bottom of Funnel · 50%</div><div style="font-size:11px;color:#555">Offer / CTA / urgency</div><div style="font-size:11px;color:#555">Hot audience</div></div>
+        </div>
+        <div class="badge-row mt8" style="justify-content:center">
+          <div class="metric-badge" style="border-color:#C55A11"><span style="font-size:11px;color:#666;font-weight:600">Cristal</span><span style="font-size:12px;font-weight:900;color:#C55A11">10 statics/session · 30/week</span></div>
+          <div class="metric-badge" style="border-color:#C55A11"><span style="font-size:11px;color:#666;font-weight:600">Xian</span><span style="font-size:12px;font-weight:900;color:#C55A11">5 videos/session · 15/week</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="cl"></div><div class="clabel">Creatives ready → Allan reviews, top hooks to Xian</div><div class="cl"></div><div class="ch"></div></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block" style="background:#EDF7FF;border-color:#2E75B6">
+    <div class="phase-hdr" style="background:#2E75B6"><div><span style="font-size:11px;opacity:.75;margin-right:8px">PHASE 2</span><span style="font-weight:800;font-size:14px">Best Static Identified + Chat Flow Gate</span></div><div style="font-size:11px;opacity:.8">Allan (48hrs) → Angela (mandatory gate)</div></div>
+    <div class="phase-body">
+      <div class="flow-step" style="border:1px solid #2E75B644"><span class="fs-icon">🔍</span><div><div class="fs-title" style="color:#2E75B6">Allan Identifies Winners (48hrs)</div><div class="fs-detail">Signal 1: Lowest CPM = cheapest lead. Signal 2: Highest CTR 1–2% = most clicks per impression. Top-performing statics flagged to Xian for video replication. Losers killed immediately.</div></div></div>
+      <div class="flow-arrow"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:2px;height:12px;background:#bbb"></div><div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #bbb"></div></div></div>
+      <div class="flow-step" style="border:1px solid #375623"><span class="fs-icon">✅</span><div><div class="fs-title" style="color:#375623">Angela Confirms Chat Flow Ready (HARD GATE)</div><div class="fs-detail">Triage + objection handling + close flow matched to funnel layer angle. If not ready → ad waits. Zero blind launches. No exceptions.</div></div></div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="cl"></div><div class="clabel">Both confirmed → campaign goes live</div><div class="cl"></div><div class="ch"></div></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block" style="background:#FEF3EA;border-color:#C55A11">
+    <div class="phase-hdr" style="background:#C55A11"><div><span style="font-size:11px;opacity:.75;margin-right:8px">PHASE 3</span><span style="font-weight:800;font-size:14px">Campaign Live — Budget Scaling</span></div><div style="font-size:11px;opacity:.8">Allan · CPM ₱25 target</div></div>
+    <div class="phase-body">
+      <div class="campaign-grid">
+        <div class="campaign-card"><div class="cc-icon">📁</div><div class="cc-label">Campaign</div><div class="cc-detail">Objective: Messages</div></div>
+        <div class="campaign-card"><div class="cc-icon">🎯</div><div class="cc-label">Ad Set</div><div class="cc-detail">Audience · placement · budget</div></div>
+        <div class="campaign-card"><div class="cc-icon">🖼️</div><div class="cc-label">Ads</div><div class="cc-detail">TOF/MOF/BOF matched</div></div>
+        <div class="campaign-card"><div class="cc-icon">📡</div><div class="cc-label">Tracking</div><div class="cc-detail">UTMs + Lead/Initiate/Purchase signals</div></div>
+      </div>
+      <div class="flow-step mt8" style="border:1px solid #C55A1144"><span class="fs-icon">📈</span><div><div class="fs-title" style="color:#C55A11">Budget Scaling (Incremental 20–30%)</div><div class="fs-detail">Jul 1–2: ₱12K → Jul 3–5: ₱20K → Wk1 Jul 6: ₱30K → Wk2: ₱40K → Wk3: ₱50K → Wk4 Jul 27: ₱62.5K. Total July: ₱1,236,500. Frequency kill threshold: 3.3+.</div></div></div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="cl"></div><div class="clabel">Ads live → 3–5 days data collection</div><div class="cl"></div><div class="ch"></div></div>
+
+  <!-- PHASE 4 DECISION -->
+  <div class="decision-box">
+    <div style="font-weight:800;font-size:14px;color:#D4A010;margin-bottom:12px;text-align:center">⚡ DECISION POINT — Winning Ads vs Losing Ads</div>
+    <div class="flex gap12 flex-wrap">
+      <div class="win-lane">
+        <div style="font-weight:800;font-size:13px;color:#375623;margin-bottom:8px">✅ WINNING ADS</div>
+        <div class="lane-item"><span class="li-icon">📝</span><span style="color:#1a3a0e">Report working ads for duplication</span></div>
+        <div class="lane-item"><span class="li-icon">📄</span><span style="color:#1a3a0e">Document — what angle, hook, layer won</span></div>
+        <div class="lane-item"><span class="li-icon">🔁</span><span style="color:#1a3a0e">Duplicate winning ads (same creative, new ad set)</span></div>
+        <div class="lane-item"><span class="li-icon">📈</span><span style="color:#1a3a0e">Scale budget 20–30% increments. Never dump.</span></div>
+        <div class="lane-item"><span class="li-icon">🎬</span><span style="color:#1a3a0e">Flag top statics to Xian → video replication</span></div>
+      </div>
+      <div class="lose-lane">
+        <div style="font-weight:800;font-size:13px;color:#C00000;margin-bottom:8px">❌ LOSING ADS</div>
+        <div class="lane-item"><span class="li-icon">⏸️</span><span style="color:#7a0000">Kill immediately — no tolerance</span></div>
+        <div class="lane-item"><span class="li-icon">📄</span><span style="color:#7a0000">Document — what failed and why</span></div>
+        <div class="lane-item"><span class="li-icon">🔁</span><span style="color:#7a0000">Create new 10 creatives per funnel layer from winner data</span></div>
+        <div class="lane-item"><span class="li-icon">🔄</span><span style="color:#7a0000">Re-enter Phase 1 with new angle informed by winners</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="cl"></div><div class="clabel">Winners scaled → traffic hits chat</div><div class="cl"></div><div class="ch"></div></div>
+
+  <!-- PHASE 5 CHAT -->
+  <div class="phase-block" style="background:#EDF7ED;border-color:#375623">
+    <div class="phase-hdr" style="background:#375623"><div><span style="font-size:11px;opacity:.75;margin-right:8px">PHASE 5</span><span style="font-weight:800;font-size:14px">Chat Sales — New Customer Conversion</span></div><div style="font-size:11px;opacity:.8">Angela + 5 agents · Conv 18% · AOV ₱699 · ROAS ≥5×</div></div>
+    <div class="phase-body">
+      <div class="badge-row mb10">
+        <div class="metric-badge" style="border-color:#375623"><span style="font-size:11px;color:#666;font-weight:600">Conv Rate</span><span style="font-size:12px;font-weight:900;color:#375623">18%</span></div>
+        <div class="metric-badge" style="border-color:#375623"><span style="font-size:11px;color:#666;font-weight:600">AOV</span><span style="font-size:12px;font-weight:900;color:#375623">₱699</span></div>
+        <div class="metric-badge" style="border-color:#375623"><span style="font-size:11px;color:#666;font-weight:600">ROAS</span><span style="font-size:12px;font-weight:900;color:#375623">≥5×</span></div>
+        <div class="metric-badge" style="border-color:#375623"><span style="font-size:11px;color:#666;font-weight:600">Peak Load</span><span style="font-size:12px;font-weight:900;color:#375623">~500 leads/agent</span></div>
+      </div>
+      <div class="flow-step" style="border:1px solid #37562344"><span class="fs-icon">💬</span><div><div class="fs-title" style="color:#375623">Qualified Reply → Chat Flow</div><div class="fs-detail">Agent responds fast. Triage → objection → close → upsell at ₱699 AOV. No pressure tactics. Trust avatar.</div></div></div>
+      <div class="flow-arrow"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:2px;height:12px;background:#bbb"></div><div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #bbb"></div></div></div>
+      <div class="chat-outcome-grid">
+        <div class="chat-outcome-card" style="background:#EDF7ED;border-color:#375623"><div style="font-weight:700;font-size:12px;color:#375623;margin-bottom:6px">✅ CONVERTED</div><div style="font-size:12px;color:#333">Order confirmed → INITIATE fires → POS encoded → Marian ships → PURCHASE signal on delivery → delivered customer moves to Farrah's base</div></div>
+        <div class="chat-outcome-card" style="background:#FEF3EA;border-color:#C55A11"><div style="font-weight:700;font-size:12px;color:#C55A11;margin-bottom:6px">❌ NOT CONVERTED</div><div style="font-size:12px;color:#333">Same-day handoff to Farrah's tele team → enters aged-lead database → 7-day / 14-day / 30-day follow-up queue</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="repeat-banner">
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px">🔁 REPEAT PROCESS — Every Testing Cycle</div>
+    <div style="font-size:12px;opacity:.85">Scale winners → flag top statics to Xian → produce video → deploy → test → repeat. Monthly: ₱6,224,595 Chat + ₱1,560,000 Tele = ₱7,784,595 gross July target.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 6 — CHAT → TELE FLOW
+════════════════════════════════════════════════ -->
+<div id="tab-dtcflow" class="tab-panel">
+  <p class="intro">Operational flow — Chat to Telesales. Every lead is worked. No customer falls through the gap.</p>
+
+  <div style="background:#1F3864;color:#fff;border-radius:10px;padding:12px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center">
+    <div style="text-align:center"><div style="font-size:18px">📣</div><div style="font-size:10px;font-weight:700;opacity:.85">META ADS</div></div><span style="font-size:16px;opacity:.4">→</span>
+    <div style="text-align:center"><div style="font-size:18px">💬</div><div style="font-size:10px;font-weight:700;opacity:.85">CHAT</div></div><span style="font-size:16px;opacity:.4">→</span>
+    <div style="text-align:center"><div style="font-size:18px">🗂️</div><div style="font-size:10px;font-weight:700;opacity:.85">DATABASE</div></div><span style="font-size:16px;opacity:.4">→</span>
+    <div style="text-align:center"><div style="font-size:18px">📞</div><div style="font-size:10px;font-weight:700;opacity:.85">TELE</div></div><span style="font-size:16px;opacity:.4">→</span>
+    <div style="text-align:center"><div style="font-size:18px">💰</div><div style="font-size:10px;font-weight:700;opacity:.85">POS</div></div><span style="font-size:16px;opacity:.4">→</span>
+    <div style="text-align:center"><div style="font-size:18px">🚚</div><div style="font-size:10px;font-weight:700;opacity:.85">LOGISTICS</div></div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card"><div class="kpi-icon">💬</div><div class="kpi-label">Chat Conv Rate</div><div class="kpi-val">18%</div></div>
+    <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-label">Chat AOV</div><div class="kpi-val">₱699</div></div>
+    <div class="kpi-card"><div class="kpi-icon">📞</div><div class="kpi-label">Tele Calls/Day</div><div class="kpi-val">60/agent</div></div>
+    <div class="kpi-card"><div class="kpi-icon">💵</div><div class="kpi-label">Tele AOV</div><div class="kpi-val">₱1,100</div></div>
+    <div class="kpi-card"><div class="kpi-icon">🎯</div><div class="kpi-label">Daily Quota/Agent</div><div class="kpi-val">₱15K</div></div>
+  </div>
+
+  <!-- STEP 1 CHAT -->
+  <div class="dtc-stage mb12" style="background:#EDF7FF;border-color:#2E75B6">
+    <div class="dtc-stage-hdr" style="background:#2E75B6"><div style="font-weight:800;font-size:14px">💬 STEP 1 — CHAT (Angela + 5 Agents)</div><div style="font-size:11px;opacity:.85">Regina · Nicole · Meryl · Jacin · Imee</div></div>
+    <div class="dtc-stage-body">
+      <div class="dtc-step"><span class="si">📣</span><span class="st">Meta ads generate lead → customer messages on Facebook Messenger</span></div>
+      <div class="dtc-step"><span class="si">🤝</span><span class="st">Agent responds using documented chat flow (triage → objection → close)</span></div>
+      <div class="dtc-step"><span class="si">📈</span><span class="st">Day 1 load: ~96 leads/agent · Peak Wk4: ~500 leads/agent</span></div>
+      <div class="branch-grid">
+        <div class="branch-card" style="background:#EDF7ED;border-color:#375623"><div style="font-weight:800;font-size:13px;color:#375623;margin-bottom:6px">✅ Converted (18%)</div><div style="font-size:12px;color:#333">Order confirmed at ₱699 AOV → INITIATE signal fires → goes to POS → Marian ships</div></div>
+        <div class="branch-card" style="background:#FEF3EA;border-color:#C55A11"><div style="font-weight:800;font-size:13px;color:#C55A11;margin-bottom:6px">❌ Not Converted (82%)</div><div style="font-size:12px;color:#333">Same-day handoff → enters Database/CRM as New Customer Lead for telesales follow-up</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 DATABASE -->
+  <div class="dtc-stage mb12" style="background:#F5F0FA;border-color:#7030A0">
+    <div class="dtc-stage-hdr" style="background:#7030A0"><div style="font-weight:800;font-size:14px">🗂️ STEP 2 — DATABASE / CRM</div><div style="font-size:11px;opacity:.85">All leads bucketed by age</div></div>
+    <div class="dtc-stage-body">
+      <div class="dtc-step"><span class="si">📥</span><span class="st">All unconverted chat leads enter CRM automatically</span></div>
+      <div class="dtc-step"><span class="si">✅</span><span class="st">Converted orders → POS → fulfillment</span></div>
+      <div class="dtc-step"><span class="si">🔄</span><span class="st">Existing customer base from previous months also tagged for reorder</span></div>
+      <div style="font-size:11px;font-weight:700;color:#7030A0;margin-top:12px;margin-bottom:8px">AGED LEAD BUCKETS:</div>
+      <div class="bucket-row">
+        <div class="bucket" style="background:#E2EFDA;border-color:#375623">7-Day Leads</div>
+        <div class="bucket" style="background:#FFF2CC;border-color:#D4A010">14-Day Leads</div>
+        <div class="bucket" style="background:#FCE4D6;border-color:#C55A11">30-Day Leads</div>
+        <div class="bucket" style="background:#FFF0F0;border-color:#C00000">Win-Back (lapsed)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 TELE -->
+  <div class="dtc-stage mb12" style="background:#EDF7ED;border-color:#243b17">
+    <div class="dtc-stage-hdr" style="background:#243b17"><div style="font-weight:800;font-size:14px">📞 STEP 3 — TELESALES (Farrah + 4 Agents)</div><div style="font-size:11px;opacity:.85">Rita · Mary Ann · Angelica · Arnielyn</div></div>
+    <div class="dtc-stage-body">
+      <div class="dtc-step"><span class="si">🎯</span><span class="st">Main role: Reorder, Retention, and Conversion from aged leads</span></div>
+      <div class="dtc-step"><span class="si">📋</span><span class="st">7-day unconverted chat leads → called first (highest intent)</span></div>
+      <div class="dtc-step"><span class="si">📋</span><span class="st">14-day leads → second priority</span></div>
+      <div class="dtc-step"><span class="si">📋</span><span class="st">30-day leads → third priority</span></div>
+      <div class="dtc-step"><span class="si">🔄</span><span class="st">Delivered customers → reorder follow-up (Farrah's primary KRA)</span></div>
+      <div class="dtc-step"><span class="si">📅</span><span class="st">Monthly dialer campaign — assigned per agent</span></div>
+      <div class="dtc-step"><span class="si">🔁</span><span class="st">Manual win-back list — 1× or 2× buyers who stopped reordering</span></div>
+      <div class="tele-kpis">
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">Calls/Agent/Day</div><div class="tk-val" style="color:#243b17">60</div></div>
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">Team Calls/Day</div><div class="tk-val" style="color:#243b17">240</div></div>
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">CVR Needed</div><div class="tk-val" style="color:#243b17">22.7%</div></div>
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">Orders/Agent/Day</div><div class="tk-val" style="color:#243b17">~14</div></div>
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">AOV</div><div class="tk-val" style="color:#243b17">₱1,100</div></div>
+        <div class="tele-kpi" style="border:1px solid #243b17"><div class="tk-label">Quota/Agent/Day</div><div class="tk-val" style="color:#243b17">₱15,000</div></div>
+      </div>
+      <div style="margin-top:12px;background:#EDF7ED;border:1px solid #375623;border-radius:8px;padding:10px;font-size:12px;color:#1a3a0e">
+        <strong>Farrah's 3 Weekly Retention Questions (Every Tuesday):</strong><br>
+        1) How many first-time buyers have NOT reordered? &nbsp;|&nbsp; 2) How many reordered this month? &nbsp;|&nbsp; 3) How many came back after a long gap?
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 POS -->
+  <div class="dtc-stage mb12" style="background:#FFF8E6;border-color:#D4A010">
+    <div class="dtc-stage-hdr" style="background:#D4A010"><div style="font-weight:800;font-size:14px">💰 STEP 4 — SALES CONFIRMATION (POS)</div><div style="font-size:11px;opacity:.85">Ops / POS Team</div></div>
+    <div class="dtc-stage-body">
+      <div class="dtc-step"><span class="si">✅</span><span class="st">Successful conversion (chat or tele) → order confirmed</span></div>
+      <div class="dtc-step"><span class="si">💻</span><span class="st">Encoded in POS system → counted as agent sales/quota</span></div>
+      <div class="dtc-step"><span class="si">🔄</span><span class="st">POS syncs to warehouse for Marian's fulfillment</span></div>
+    </div>
+  </div>
+
+  <!-- STEP 5 LOGISTICS -->
+  <div class="dtc-stage mb12" style="background:#F3EEF8;border-color:#7030A0">
+    <div class="dtc-stage-hdr" style="background:#7030A0"><div style="font-weight:800;font-size:14px">🚚 STEP 5 — LOGISTICS / FULFILLMENT (Marian)</div><div style="font-size:11px;opacity:.85">EaseBrew Pouches · Packing · Shipping · RTS</div></div>
+    <div class="dtc-stage-body">
+      <div class="dtc-step"><span class="si">📦</span><span class="st">POS orders → Warehouse → Marian's fulfillment team (EaseBrew pouches)</span></div>
+      <div class="dtc-step"><span class="si">📬</span><span class="st">Packing → Shipping → Delivery (COD — bayad sa delivery)</span></div>
+      <div class="dtc-step"><span class="si">🚀</span><span class="st">PURCHASE signal fires on confirmed delivery → closes the Meta learning loop</span></div>
+      <div class="dtc-step"><span class="si">↩️</span><span class="st">RTS: Chat above 10% → Angela accountable. Tele above 5% → Farrah. Logistics/address → Marian/RTS team.</span></div>
+      <div class="dtc-step"><span class="si">🔁</span><span class="st">Delivered customer → handed to Farrah's base for reorder follow-up (the cycle repeats)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     TAB 7 — KPI ROLL-UP
+════════════════════════════════════════════════ -->
+<div id="tab-kpis" class="tab-panel">
+  <p class="intro">How every seat feeds the July 2026 revenue targets. All direct to Arnel. No Maricris layer.</p>
+
+  <div class="rollup-card">
+    <div class="rollup-hdr" style="background:#C55A11"><div class="rollup-num">1</div><div><div style="font-weight:700;font-size:14px">Meta Ads — ₱1,236,500 spend → 49,460 leads</div><div style="font-size:11px;opacity:.8;margin-top:2px">₱12K/day → ₱62.5K/day scaling over July · CPM ₱25 · ROAS ≥5×</div></div></div>
+    <div class="rollup-body">
+      <span class="chain-pill">Arnel (angle)</span><span class="chain-arrow">→</span><span class="chain-pill">Cristal (30 statics/week)</span><span class="chain-arrow">+</span><span class="chain-pill">Xian (15 videos/week)</span><span class="chain-arrow">→</span><span class="chain-pill">Allan (deploys · CPM ₱25 · CTR 1–2%)</span><span class="chain-arrow">→</span><span class="chain-pill">49,460 leads July</span>
+    </div>
+  </div>
+
+  <div class="rollup-card">
+    <div class="rollup-hdr" style="background:#375623"><div class="rollup-num">2</div><div><div style="font-weight:700;font-size:14px">Chat Sales — ₱6,224,595 gross / ₱5,955,900 net</div><div style="font-size:11px;opacity:.8;margin-top:2px">5 agents · 18% conv · ₱699 AOV · 1,781 orders/agent · RTS ≤10%</div></div></div>
+    <div class="rollup-body">
+      <span class="chain-pill">49,460 leads</span><span class="chain-arrow">→</span><span class="chain-pill">Angela (supervisor)</span><span class="chain-arrow">→</span><span class="chain-pill">5 agents (Regina/Nicole/Meryl/Jacin/Imee)</span><span class="chain-arrow">→</span><span class="chain-pill">18% conv · ₱699</span><span class="chain-arrow">→</span><span class="chain-pill">₱6,224,595 gross</span>
+    </div>
+  </div>
+
+  <div class="rollup-card">
+    <div class="rollup-hdr" style="background:#243b17"><div class="rollup-num">3</div><div><div style="font-weight:700;font-size:14px">Tele Sales — ₱1,560,000 gross / ₱1,482,000 net</div><div style="font-size:11px;opacity:.8;margin-top:2px">4 agents · 60 calls/day · ₱15K quota/agent/day · ₱1,100 AOV · RTS ≤5%</div></div></div>
+    <div class="rollup-body">
+      <span class="chain-pill">Unconverted chat + delivered base</span><span class="chain-arrow">→</span><span class="chain-pill">Farrah (owns full retention)</span><span class="chain-arrow">→</span><span class="chain-pill">Rita/Mary Ann/Angelica/Arnielyn</span><span class="chain-arrow">→</span><span class="chain-pill">₱15K/agent/day × 26 days</span><span class="chain-arrow">→</span><span class="chain-pill">₱1,560,000</span>
+    </div>
+  </div>
+
+  <div class="rollup-card">
+    <div class="rollup-hdr" style="background:#7030A0"><div class="rollup-num">4</div><div><div style="font-weight:700;font-size:14px">Logistics / Fulfillment — Marian</div><div style="font-size:11px;opacity:.8;margin-top:2px">EaseBrew pouches · RTS ≤5% tele / ≤10% chat · PURCHASE signal fires on delivery</div></div></div>
+    <div class="rollup-body">
+      <span class="chain-pill">POS orders</span><span class="chain-arrow">→</span><span class="chain-pill">Marian packs + ships</span><span class="chain-arrow">→</span><span class="chain-pill">COD delivery</span><span class="chain-arrow">→</span><span class="chain-pill">PURCHASE signal → Meta</span><span class="chain-arrow">→</span><span class="chain-pill">Customer → Farrah's retention base</span>
+    </div>
+  </div>
+
+  <div class="rollup-card">
+    <div class="rollup-hdr" style="background:#1F3864"><div class="rollup-num">5</div><div><div style="font-weight:700;font-size:14px">Combined July Net Target — ₱7,084,136</div><div style="font-size:11px;opacity:.8;margin-top:2px">Gross ₱7,784,595 minus RTS ₱346,695 (Chat 10% + Tele 5%)</div></div></div>
+    <div class="rollup-body">
+      <span class="chain-pill">Chat Net ~₱5,955,900</span><span class="chain-arrow">+</span><span class="chain-pill">Tele Net ~₱1,482,000</span><span class="chain-arrow">→</span><span class="chain-pill">₱7,084,136 net delivered</span><span class="chain-arrow">→</span><span class="chain-pill">Arnel → Jayson (CEO)</span>
+    </div>
+  </div>
+
+  <!-- ACCOUNTABILITY -->
+  <div style="background:#fff;border:1px solid #dde;border-radius:10px;padding:16px;margin-top:16px">
+    <div style="font-weight:800;font-size:14px;color:#1F3864;margin-bottom:12px">⚖️ Accountability — Who Owns What Number</div>
+    <table class="budget-table">
+      <thead><tr><th>Seat</th><th>Owns</th><th>NOT Charged</th><th>July Target</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Allan</strong></td><td>CPM ₱25, CTR 1–2%, Hook 30%, Hold 20%, leads delivered</td><td>Close rate, RTS, the angle</td><td>49,460 leads · ₱1,236,500 spend · ROAS ≥5×</td></tr>
+        <tr><td><strong>Cristal</strong></td><td>30 statics/week, craft quality, 1st-pass review</td><td>Win rate, angle, deployment</td><td>120 statics/month · TOF/MOF/BOF matched</td></tr>
+        <tr><td><strong>Xian</strong></td><td>15 videos/week, Hook 30%, Hold 20% on on-brief videos</td><td>Win rate, angle, deployment</td><td>60 videos/month · from top-performing statics</td></tr>
+        <tr><td><strong>Angela</strong></td><td>Chat conv 18%, ₱699 AOV execution, chat flow, RTS below 10%</td><td>Lead volume, angle, AOV number</td><td>₱6,224,595 gross · 5 agents</td></tr>
+        <tr><td><strong>Farrah</strong></td><td>Tele revenue, reorder rate, retention, 60 calls/day/agent</td><td>First conversion (Angela's), logistics RTS</td><td>₱1,560,000 gross · 3 retention Qs weekly</td></tr>
+        <tr><td><strong>Marian</strong></td><td>EaseBrew pouch fulfillment, packing, shipping, logistics RTS</td><td>Chat/tele conv rates, RTS from over-promising</td><td>All POS orders shipped · RTS logistics tracked</td></tr>
+        <tr><td><strong>Arnel</strong></td><td>Full P&amp;L, net margin, blended CAC, angle, machine architecture</td><td>Individual agent activities</td><td>₱7,784,595 gross · ₱7,084,136 net</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RTS DISCIPLINE -->
+  <div class="open-items" style="margin-top:16px">
+    <div style="font-weight:800;font-size:14px;color:#C00000;margin-bottom:10px">🚨 RTS IS A DISCIPLINE SIGNAL — NOT JUST A LOSS</div>
+    <div class="open-item"><div class="oi-when">CHAT RTS &gt;10%</div><div class="oi-what">Over-promising at close. Angela accountable. Fix the script immediately.</div><div class="oi-who">Angela</div></div>
+    <div class="open-item"><div class="oi-when">TELE RTS &gt;5%</div><div class="oi-what">Mis-qualifying. Farrah accountable. Review call quality and lead targeting.</div><div class="oi-who">Farrah</div></div>
+    <div class="open-item"><div class="oi-when">LOGISTICS RTS</div><div class="oi-what">Wrong address, logistics failure. Charged to Marian/RTS team. NOT Angela or Farrah.</div><div class="oi-who">Marian / RTS Team</div></div>
+    <div class="open-item"><div class="oi-when">FREQUENCY 3.3+</div><div class="oi-what">Creative fatigue. Allan kills the ad immediately. Cristal/Xian produce fresh creatives.</div><div class="oi-who">Allan → Cristal/Xian</div></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+  hideSeatDetail(); selectedSeat = null;
+}
+
+function toggleStage(id) {
+  const body = document.getElementById('sbody-' + id);
+  const hdr  = document.getElementById('shdr-' + id);
+  const arrow = document.getElementById('sarrow-' + id);
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  arrow.textContent  = open ? '▼' : '▲';
+  hdr.classList.toggle('open', !open);
+}
+
+let selectedSeat = null;
+const SEATS = {
+  Jayson: { title:"Jayson — CEO", bc:"#0d2040", kras:["Watches 5 roll-up drivers: Revenue Growth, Net Margin ≥15%, CAC, Net-Delivered Conversion %, Repeat Revenue %","July 2026 Total Target: ₱7,084,136 net delivered"], metrics:[], owns:["Full business P&L","Strategic direction"], notOwns:[], feeds:"Sets the targets. Reviews Wednesday Mancom." },
+  Arnel: { title:"Arnel — DTC Head", bc:"#1a5a9a", kras:["KRA 1: Connected Machine — signals fire, sources reconcile ≥95%","KRA 2: Profitable Throughput — July gross ₱7,784,595 / net ₱7,084,136","KRA 3: Self-Running System — scored next quarter"], metrics:[{l:"July Gross Target",v:"₱7,784,595"},{l:"July Net Target",v:"₱7,084,136"},{l:"ROAS Benchmark",v:"≥5×"},{l:"Net Margin",v:"≥15%"}], owns:["Full DTC P&L","Net contribution margin","Angle (IP)","Budget scaling decisions","Machine architecture"], notOwns:["Agent-level activity","Individual close rates"], feeds:"All CEO roll-up drivers · Reports to Jayson" },
+  Allan: { title:"Allan — Media Buyer", bc:"#9a4209", kras:["KRA 1: 49,460 leads at CPM ₱25 leaving ≥15% net","KRA 2: Clean machine — no blind launches, signals fire","KRA 3: Winners documented, playbook built"], metrics:[{l:"Starting Budget",v:"₱12,000/day"},{l:"Peak Budget",v:"₱62,500/day"},{l:"Total July Spend",v:"₱1,236,500"},{l:"CPM",v:"₱25"},{l:"CTR",v:"1–2%"},{l:"Hook Rate",v:"30%"},{l:"Hold Rate",v:"20%"},{l:"ROAS",v:"≥5×"}], owns:["CPM ₱25","CTR 1–2%","Campaign deployment","Budget scaling","Best static identification (48hrs)"], notOwns:["Close rate","The angle","RTS"], feeds:"CEO driver #3 (front of blended CAC) · 49,460 total leads July" },
+  Cristal: { title:"Cristal — Graphic Artist", bc:"#9a4209", kras:["KRA 1: 10 statics/session × 3 sessions/week = 30 statics/week","KRA 2: Test-readiness — every static on-angle, legit shot"], metrics:[{l:"Output/session",v:"10 statics"},{l:"Sessions/week",v:"3×"},{l:"Monthly output",v:"~120 statics"},{l:"Funnel split",v:"TOF 20% · MOF 30% · BOF 50%"}], owns:["Static creative output","Craft quality","1st-pass review pass rate"], notOwns:["Win rate (diagnostic only)","The angle (Arnel's)","Deployment"], feeds:"Hook Rate 30% → Allan's CPM → CAC" },
+  Xian: { title:"Xian — Video Editor", bc:"#9a4209", kras:["KRA 1: 5 videos/session × 3 sessions/week = 15 videos/week","KRA 2: Hook Rate 30%, Hold Rate 20% on on-brief videos"], metrics:[{l:"Output/session",v:"5 videos"},{l:"Sessions/week",v:"3×"},{l:"Monthly output",v:"~60 videos"},{l:"Hook Rate",v:"30%"},{l:"Hold Rate",v:"20%"}], owns:["Video output","Hook Rate","Hold Rate on on-brief videos"], notOwns:["Win rate (diagnostic)","The angle (Arnel's)","Deployment"], feeds:"Video hook quality → CTR 1–2% → CAC" },
+  Angela: { title:"Angela — Chat Sales Supervisor", bc:"#243b17", kras:["KRA 1: 18% conv rate · ₱699 AOV · July target ₱6,224,595 gross","KRA 2: Chat flow — documented, improving, all 5 agents run it"], metrics:[{l:"Total Leads July",v:"49,460"},{l:"Leads/Agent",v:"9,892"},{l:"Conversion Rate",v:"18%"},{l:"AOV",v:"₱699"},{l:"Orders/Agent",v:"1,781"},{l:"Revenue/Agent",v:"₱1,244,919"},{l:"TOTAL Revenue",v:"₱6,224,595"},{l:"RTS Cap",v:"≤10%"},{l:"Peak load",v:"~500 leads/agent"}], owns:["18% conv rate","Chat flow artifact","FRT (first reply time)","RTS below 10%"], notOwns:["Lead volume","Lead quality","The angle","AOV number"], feeds:"Revenue → Arnel P&L · CEO driver #4 (net-delivered conv %)" },
+  Farrah: { title:"Farrah — Tele Sales Supervisor (NOW OWNS RETENTION)", bc:"#1a2b10", kras:["KRA 1: ₱1,560,000 gross July · ₱15K/agent/day quota · 4 agents","KRA 2: 60 calls/agent/day · 100% base coverage · highest-LTV first","KRA 3: 3 Retention Questions answered every Tuesday"], metrics:[{l:"Calls/Agent/Day",v:"60"},{l:"Team Calls/Day",v:"240"},{l:"CVR Needed",v:"22.7%"},{l:"Orders/Agent/Day",v:"~14"},{l:"AOV",v:"₱1,100"},{l:"Daily Quota/Agent",v:"₱15,000"},{l:"Monthly/Agent",v:"₱390,000"},{l:"TOTAL Revenue",v:"₱1,560,000"},{l:"RTS Cap",v:"≤5%"}], owns:["Tele revenue","Reorder rate","Retention engine (formerly Maricris)","60 calls/day/agent","Win-back reactivation"], notOwns:["First conversion (Angela's)","Logistics RTS","AOV ownership"], feeds:"Revenue → Arnel P&L · CEO driver #5 (repeat revenue %)" },
+  Marian: { title:"Marian — Logistics / Fulfillment", bc:"#4e2070", kras:["Manages fulfillment of EaseBrew pouches: packing, shipping, delivery","Tracks and reports RTS by cause (logistics vs. chat/tele)","PURCHASE signal fires on confirmed delivery → trains Meta algorithm"], metrics:[{l:"Role",v:"EaseBrew Pouch Fulfillment"},{l:"Logistics RTS",v:"Tracked by cause"},{l:"PURCHASE Signal",v:"Fires on delivery"}], owns:["EaseBrew pouch fulfillment","Packing + shipping + delivery","Logistics-caused RTS"], notOwns:["Chat/tele conv rates","RTS caused by over-promising (Angela/Farrah)"], feeds:"Delivery confirmation → PURCHASE signal → Meta loop closes" }
+};
+function toggleSeat(name) {
+  if (selectedSeat === name) { hideSeatDetail(); selectedSeat = null; return; }
+  if (selectedSeat) document.getElementById('box-'+selectedSeat).style.opacity='1';
+  selectedSeat = name;
+  document.getElementById('box-'+name).style.opacity='.8';
+  showSeatDetail(name);
+}
+function hideSeatDetail() { document.getElementById('seat-detail').style.display='none'; if(selectedSeat)document.getElementById('box-'+selectedSeat).style.opacity='1'; }
+function showSeatDetail(name) {
+  const d = SEATS[name]; if(!d) return;
+  const p = document.getElementById('seat-detail');
+  p.style.borderColor = d.bc;
+  let mHTML = d.metrics.length ? `<div style="font-weight:700;font-size:11px;color:#C55A11;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;margin-top:12px">Key Metrics</div>`+d.metrics.map(m=>`<div class="metric-row"><span style="color:#888">${m.l}</span><strong>${m.v}</strong></div>`).join(''):'';
+  let nHTML = d.notOwns.length ? `<div style="font-weight:700;font-size:11px;color:#C00000;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;margin-top:12px">NOT Owned ✗</div>`+d.notOwns.map(o=>`<div class="own-item" style="background:#fff0f0">✗ ${o}</div>`).join(''):'';
+  p.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:17px;font-weight:800;color:${d.bc}">${d.title}</div>
+      <button onclick="hideSeatDetail();selectedSeat=null" style="border:none;background:none;font-size:18px;cursor:pointer;color:#999">✕</button>
+    </div>
+    <div class="seat-detail-grid">
+      <div>
+        <div style="font-weight:700;font-size:11px;color:${d.bc};margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">KRAs</div>
+        ${d.kras.map(k=>`<div class="kra-item" style="border-left-color:${d.bc}">${k}</div>`).join('')}
+        ${mHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:11px;color:#375623;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Owns ✓</div>
+        ${d.owns.map(o=>`<div class="own-item" style="background:#f0faf0">✓ ${o}</div>`).join('')}
+        ${nHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:11px;color:#C55A11;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Feeds Upward</div>
+        <div class="feeds-box">${d.feeds}</div>
+      </div>
+    </div>`;
+  p.style.display='block';
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
